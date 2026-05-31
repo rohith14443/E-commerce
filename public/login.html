@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNest | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <a class="brand" href="index.html">ShopNest</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+    <nav class="site-nav">
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      <a href="orders.html" data-auth-link>Orders</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-guest-link>Login</a>
+      <a href="register.html" data-guest-link>Register</a>
+      <button id="logoutBtn" class="link-button" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="auth-layout">
+    <section class="auth-card">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Login</h1>
+      <form id="loginForm" class="form">
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Your password" required>
+        </label>
+        <button class="button primary full" type="submit">Login</button>
+      </form>
+      <p class="muted">No account yet? <a href="register.html">Create one</a>.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

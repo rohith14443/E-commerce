@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNest | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="index.html">ShopNest</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+    <nav class="site-nav">
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      <a href="orders.html" data-auth-link>Orders</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-guest-link>Login</a>
+      <a href="register.html" data-guest-link>Register</a>
+      <button id="logoutBtn" class="link-button" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh picks, clean checkout</p>
+        <h1>Simple shopping for everyday essentials.</h1>
+        <p>Browse modern products, manage your cart, and place orders through a lightweight full-stack app.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="product.html">Shop Products</a>
+          <a class="button secondary" href="register.html" data-guest-link>Create Account</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=900&q=80" alt="Online shopping workspace">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Featured</p>
+        <h2>Popular Products</h2>
+      </div>
+      <div id="featuredProducts" class="product-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

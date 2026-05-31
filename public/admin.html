@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNest | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <a class="brand" href="index.html">ShopNest</a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+    <nav class="site-nav">
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      <a href="orders.html" data-auth-link>Orders</a>
+      <a href="admin.html" data-admin-link>Admin</a>
+      <a href="login.html" data-guest-link>Login</a>
+      <a href="register.html" data-guest-link>Register</a>
+      <button id="logoutBtn" class="link-button" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <p class="eyebrow">Admin</p>
+      <h1>Dashboard</h1>
+      <p>Manage products and view customer orders.</p>
+    </section>
+
+    <section class="admin-stats">
+      <div class="stat-box">
+        <span>Products</span>
+        <strong id="adminProductCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Orders</span>
+        <strong id="adminOrderCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Revenue</span>
+        <strong id="adminRevenue">$0.00</strong>
+      </div>
+    </section>
+
+    <section class="admin-layout">
+      <div class="panel">
+        <div class="panel-heading">
+          <h2 id="productFormTitle">Add Product</h2>
+          <button id="resetProductForm" class="button secondary small" type="button">Reset</button>
+        </div>
+        <form id="productForm" class="form">
+          <input type="hidden" name="id">
+          <label>
+            Product Name
+            <input type="text" name="name" placeholder="Product name" required>
+          </label>
+          <label>
+            Price
+            <input type="number" name="price" min="0.01" step="0.01" placeholder="99.99" required>
+          </label>
+          <label>
+            Image URL
+            <input type="url" name="image_url" placeholder="https://example.com/image.jpg" required>
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="5" placeholder="Product details" required></textarea>
+          </label>
+          <button class="button primary full" type="submit">Save Product</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>Products</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProducts"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel admin-orders">
+      <div class="panel-heading">
+        <h2>All Orders</h2>
+      </div>
+      <div id="adminOrders" class="orders-list compact"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
